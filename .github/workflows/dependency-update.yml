@@ -1,7 +1,7 @@
 name: Dependency update
 
 # Daily in-range updates (patch and minor). .npmrc keeps releases younger than three
-# days out. Majors are left to the daily report on the Mac.
+# days out. Majors are applied by hand after a manual review.
 on:
   schedule:
     - cron: '0 3 * * *'

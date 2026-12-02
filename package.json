@@ -22,6 +22,7 @@
     "lint:staged": "npm run lint:eslint"
   },
   "devDependencies": {
+    "@netlify/functions": "^6.1.2",
     "@nuxt/eslint": "^1.17.0",
     "@nuxt/fonts": "^1.0.1",
     "@tailwindcss/vite": "^4.3.3",

@@ -1,0 +1,25 @@
+name: Smoke test
+
+# Started by netlify/functions/smoke-dispatch.mts after every production deploy,
+# so a broken live site turns this run red and GitHub sends its failure mail.
+on:
+  workflow_dispatch:
+    inputs:
+      commit:
+        description: Deployed commit
+        required: false
+        default: manual
+
+run-name: Smoke test ${{ inputs.commit }}
+
+permissions:
+  contents: read
+
+jobs:
+  smoke:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Smoke test the live site
+        run: scripts/smoke.sh https://nuxt-cache-project.netlify.app
