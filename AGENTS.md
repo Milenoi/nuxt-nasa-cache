@@ -5,7 +5,7 @@ Guidance for AI coding agents in this repository. Only what is not obvious from 
 ## What this is
 
 Nuxt 4 demo for **multi-layer caching**. NASA APOD data is validated on the server,
-cached in Redis (24h), and cached again on the client by TanStack Vue Query. Dark-only
+cached in memory by Nitro, in Redis (24h), and on the client by TanStack Vue Query. Dark-only
 editorial UI with shadcn-vue and Tailwind v4. Live: https://nuxt-cache-project.netlify.app/
 
 The chain is a teaching device, not a blueprint. It caches **data**, not rendered HTML.
