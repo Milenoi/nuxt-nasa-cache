@@ -22,6 +22,8 @@ npm run lint       # eslint --fix
 npm run build      # production build, regenerates the code snippets first
 ```
 
+`npm run dev` runs `nuxt prepare` itself, no separate prepare step before it.
+
 ## Hard rules
 
 - **npm**, Node from `.nvmrc` (run `nvm use` first). `.npmrc` holds back releases
@@ -31,6 +33,8 @@ npm run build      # production build, regenerates the code snippets first
 - New UI primitives come from shadcn-vue (New York style), styled with Tailwind
   utilities and the tokens in `app/assets/css/tailwind.css`.
 - Static UI copy is centralized in `app/assets/json/static-text.json`, not inline.
+- Never remove a feature without asking. The visible cache behaviour is the product:
+  timings, source badges, invalidate/clear actions, the loading overlay.
 
 ## Import aliases, the non-obvious part
 
@@ -57,11 +61,16 @@ Its quirks, all handled in `server/apod/mapper.ts`:
 
 ## Caching behaviour worth knowing
 
+- The layers fall through: `Vue Query (client) -> Nitro (SWR, in-memory) -> Redis -> NASA`.
+  Each asks the next only when empty. Nitro sits in front of Redis, so clearing only
+  Redis never shows the NASA badge; clear both to reach NASA.
+- The badge shows the frontmost full server layer (`useCacheStatus`) and must flip
+  instantly on clear, never via a reload.
 - The **list** endpoint pre-caches every single entry under its own
   `apod:detail:<date>` key. Opening any detail page is therefore a cache hit, not a
   second NASA request.
-- Cached payloads carry a `redis: "true"` flag. The UI reads it to decide whether the
-  cache-source badge says Redis or NASA. Do not drop it when touching the payload shape.
+- Responses carry `_source`, the layer that served them. The badge depends on it, do not
+  drop it when touching the payload shape.
 - `clear-redis-cache.post.ts` is **POST only on purpose**, so a GET prefetch or a crawler
   cannot wipe the cache. It clears only the `apod:` namespace, never the whole Redis.
 - A failed NASA response is never cached.
@@ -84,6 +93,12 @@ cache-control header, while the APOD routes send none. On a warm CDN hit the pil
 are as old as the cached copy, up to an hour. Fine for a demo, because any in-app
 navigation refetches through `/api/apod`.
 
+Also accepted on purpose: the `NUXT_E8006` payload warning on `/apod` (~107 kB). The full
+list in the client cache makes every detail page instant, do not trim it.
+
+Redis is shared between local dev and prod. The company VPN blocks `*.upstash.io`,
+disconnect it for local Redis work.
+
 ## Meta tags and share cards
 
 `SeoEntry` carries **two** description strings and they are not interchangeable:
@@ -103,6 +118,9 @@ is shown.
 
 Known limit: a YouTube entry without a NASA snapshot falls back to YouTube's 480x360
 thumbnail, so its card is upscaled.
+
+`og:image` stays a plain photo, no text overlay. Scanner hints like "missing conversion
+text" are a deliberate no.
 
 ## Structured data rules
 
