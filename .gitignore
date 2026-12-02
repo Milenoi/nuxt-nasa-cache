@@ -18,9 +18,6 @@ logs
 .fleet
 .idea
 
-# Local AI assistant notes (not shared)
-AGENTS.md
-
 # Local env files
 .env
 .env.*
@@ -31,5 +28,3 @@ AGENTS.md
 
 # Tooling caches
 .eslintcache
-
-.playwright-mcp/
