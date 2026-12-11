@@ -14,15 +14,11 @@ Sibling of `nuxt-nasa-rag`; both share a visual language and link to each other.
 
 ## Commands
 
-```bash
-npm run dev        # dev server on http://localhost:3000
-npm test           # vitest
-npm run typecheck  # nuxt typecheck (vue-tsc), ~30s
-npm run lint       # eslint --fix
-npm run build      # production build, regenerates the code snippets first
-```
+Scripts live in `package.json`. Not obvious from there:
 
-`npm run dev` runs `nuxt prepare` itself, no separate prepare step before it.
+- `npm run lint` runs `eslint --fix` and rewrites files; use `npx eslint .` for a read-only check.
+- `npm run typecheck` takes about 30s.
+- `npm run dev` runs `nuxt prepare` itself, no separate prepare step before it.
 
 ## Hard rules
 
